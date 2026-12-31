@@ -18,3 +18,17 @@ figure img[width="1160"][height="922"]{width:min(100%,1160px,113.232svh);aspect-
 figure img[width="820"][height="1031"]{width:min(100%,820px,71.581svh);aspect-ratio:820/1031;object-fit:contain}
 figure img[width="766"][height="841"]{width:min(100%,766px,81.974svh);aspect-ratio:766/841;object-fit:contain}
 figure img[width="968"][height="638"]{width:min(100%,968px,136.552svh);aspect-ratio:968/638;object-fit:contain}#primary details{position:relative;width:fit-content}#primary summary{cursor:pointer;list-style:none;padding:.55em 0}#primary summary:after{content:' ▾';font-size:.85em}#primary details[open] summary:after{content:' ▴'}#primary details div{position:absolute;z-index:8;background:#f9fbfa;color:#234f5b;box-shadow:0 5px 22px #17364133;padding:12px 20px;min-width:180px;width:max-content;text-align:left;line-height:1.55;font-size:14px;letter-spacing:.035em;text-transform:none}#primary details div>*{white-space:nowrap}.hero #primary summary{padding:0}.hero #primary{position:relative;z-index:2}.hero #primary details div{left:110%;top:0}@media(max-width:768px){#primary.open,.hero #primary.open{position:absolute;max-height:70svh;overflow:auto}#primary details div,.hero #primary details div{position:static;box-shadow:none;padding:0 14px;background:transparent}#primary.open details{padding:0}#primary.open summary{line-height:42px;padding:0}}
+/* Keep native Series links usable when the enhanced menu is unavailable. */
+#series-app > header > nav[aria-label="Series navigation"]:not(#primary) {
+  display:flex!important; flex-wrap:wrap; justify-content:center; gap:.25em 1em;
+  position:static; max-width:100%; padding:1em; text-align:center;
+}
+#series-app > header > nav[aria-label="Series navigation"]:empty { display:none!important }
+#series-app > header > nav[aria-label="Series navigation"] a {
+  white-space:normal; overflow-wrap:anywhere; max-width:100%; line-height:1.5;
+}
+.hero #series-app > main:not([hidden]) .series-group {
+  background:#faf8f3ed; width:min(92%,44rem); margin:1em auto; padding:1em;
+}
+.hero .series-items a { display:block; padding:.4em 0; text-decoration:underline }
+.hero:has(#series-app > main:not([hidden])) .quote { position:static; padding:1em }
